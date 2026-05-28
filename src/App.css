@@ -1,0 +1,346 @@
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 80px 20px 60px;
+  }
+}
+
+/* Decorative top glow */
+.top-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  margin-bottom: 72px;
+  animation: fadeInDown 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #111 100%);
+  padding: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0b0c10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.05em;
+  position: relative;
+}
+
+/* Subtle glowing pulse ring behind avatar */
+.avatar-pulse {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: pulse-ring 4s infinite linear;
+}
+
+.profile-name {
+  font-size: clamp(40px, 8vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(to right, #ffffff, #888888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.profile-title {
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 4vw, 18px);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.divider {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+.profile-bio {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 350;
+}
+
+/* Social Grid Section */
+.social-grid-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  text-align: center;
+  width: 100%;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 780px;
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (max-width: 600px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Premium Social Card Styling */
+.social-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Card inner layout */
+.card-icon-container {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  transition: var(--transition-smooth);
+  color: #ffffff;
+}
+
+.card-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.card-handle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.card-arrow {
+  color: var(--text-muted);
+  opacity: 0.4;
+  transform: translateX(0);
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+}
+
+/* Interactive Card Hovers with Individual Glowing Accent Shadow Trails */
+.social-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-border-hover);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.social-card:hover .card-icon-container {
+  background: #ffffff;
+  color: #0b0c10;
+  transform: scale(1.05) rotate(-3deg);
+}
+
+.social-card:hover .card-arrow {
+  opacity: 1;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Custom Dynamic glowing shadows matching brands but kept subtle */
+.social-card.github-card:hover {
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.05);
+}
+
+.social-card.x-card:hover {
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.06);
+}
+
+.social-card.sketchfab-card:hover {
+  box-shadow: 0 10px 30px rgba(26, 179, 230, 0.08);
+  border-color: rgba(26, 179, 230, 0.25);
+}
+
+.social-card.artstation-card:hover {
+  box-shadow: 0 10px 30px rgba(19, 175, 240, 0.08);
+  border-color: rgba(19, 175, 240, 0.25);
+}
+
+.social-card.instagram-card:hover {
+  box-shadow: 0 10px 30px rgba(225, 48, 108, 0.08);
+  border-color: rgba(225, 48, 108, 0.25);
+}
+
+/* Card shimmer overlay effect */
+.social-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.03),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.social-card:hover::after {
+  left: 100%;
+}
+
+/* Footer Section */
+.portfolio-footer {
+  margin-top: 96px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  animation: fadeIn 1.5s ease both;
+}
+
+.footer-copy {
+  margin-bottom: 6px;
+}
+
+.footer-credits {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+}
