@@ -257,6 +257,11 @@
   border-color: rgba(225, 48, 108, 0.25);
 }
 
+.social-card.linkedin-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 119, 181, 0.08);
+  border-color: rgba(0, 119, 181, 0.25);
+}
+
 /* Card shimmer overlay effect */
 .social-card::after {
   content: '';
