@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './App.css'
 
 // Custom, hand-crafted SVG brand icons for pixel-perfect presentation
@@ -106,7 +106,82 @@ const ArrowIcon = () => (
   </svg>
 )
 
+const CopyIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    stroke="currentColor"
+    strokeWidth="2"
+    fill="none"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+  </svg>
+)
+
+const CheckIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    fill="none"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+)
+
+const SendIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    fill="none"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="22" y1="2" x2="11" y2="13"></line>
+    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+  </svg>
+)
+
 function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const openModal = (e) => {
+    e.preventDefault()
+    setIsModalOpen(true)
+  }
+
+  const handleCopyClick = (e) => {
+    e.stopPropagation()
+    navigator.clipboard.writeText('mistjs20@gmail.com')
+      .then(() => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      })
+      .catch((err) => {
+        console.error('Failed to copy: ', err)
+      })
+  }
+
+  const handleGmailClick = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const url = 'https://mail.google.com/mail/u/0/?view=cm&to=mistjs20@gmail.com'
+    window.open(url, '_blank', 'noopener,noreferrer')
+    setIsModalOpen(false)
+  }
+
   const socials = [
     {
       name: 'GitHub',
@@ -175,6 +250,20 @@ function App() {
         </div>
       </section>
       
+      {/* Contact Section */}
+      <div className="contact-section">
+        <button 
+          className="contact-button"
+          onClick={openModal}
+        >
+          <span className="contact-text">Contact Me</span>
+          <svg className="contact-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </button>
+      </div>
+      
       {/* Social Grid Section */}
       <h2 className="social-grid-title">Connect with me</h2>
       
@@ -201,6 +290,74 @@ function App() {
           </a>
         ))}
       </section>
+
+      {/* Modal/Sub-window Overlay */}
+      {isModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={() => setIsModalOpen(false)} aria-label="Close modal">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <h3 className="modal-title">Contact Me</h3>
+            <p className="modal-subtitle">Choose how you would like to connect</p>
+            
+            <div className="modal-body">
+              {/* Top: Copy email option */}
+              <div className="modal-copy-section">
+                <span className="modal-section-label">Copy Email Address</span>
+                <button 
+                  className={`modal-copy-bar ${copied ? 'copied' : ''}`}
+                  onClick={handleCopyClick}
+                  title="Click to copy email address"
+                >
+                  <span className="modal-copy-address">mistjs20@gmail.com</span>
+                  <div className="modal-copy-badge">
+                    {copied ? (
+                      <>
+                        <span className="copy-badge-text">Copied</span>
+                        <CheckIcon />
+                      </>
+                    ) : (
+                      <>
+                        <span className="copy-badge-text">Copy</span>
+                        <CopyIcon />
+                      </>
+                    )}
+                  </div>
+                </button>
+              </div>
+
+              <div className="modal-separator">
+                <span className="modal-separator-text">or compose directly</span>
+              </div>
+
+              {/* Bottom: Gmail Direct Compose Button */}
+              <div className="modal-gmail-section">
+                <span className="modal-section-label">Open Gmail Compose</span>
+                <button 
+                  className="modal-gmail-btn"
+                  onClick={handleGmailClick}
+                  title="Open Gmail compose tab"
+                >
+                  <div className="modal-gmail-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </div>
+                  <span className="modal-gmail-text">Open in Gmail</span>
+                  <div className="modal-gmail-arrow">
+                    <ArrowIcon />
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
     </main>
   )
