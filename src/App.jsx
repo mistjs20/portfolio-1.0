@@ -177,7 +177,7 @@ function App() {
   const socials = [
     {
       name: "GitHub",
-      handle: "0nlyjs",
+      handle: "mistjsxr",
       url: "https://github.com/mistjsxr",
       label: "Development & Code",
       icon: <GitHubIcon />,
@@ -185,7 +185,7 @@ function App() {
     },
     {
       name: "X",
-      handle: "mistjsx",
+      handle: "mistjsxr",
       url: "https://x.com/mistjsxr",
       label: "Thoughts & Updates",
       icon: <XIcon />,
@@ -209,7 +209,7 @@ function App() {
     },
     {
       name: "Instagram",
-      handle: "0nlyjs",
+      handle: "mistjsxr",
       url: "https://instagram.com/mistjsxr",
       label: "Visual Journal",
       icon: <InstagramIcon />,
