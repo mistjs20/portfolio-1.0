@@ -155,7 +155,7 @@ function App() {
   const handleCopyClick = (e) => {
     e.stopPropagation();
     navigator.clipboard
-      .writeText("mistjs20@gmail.com")
+      .writeText("mistjsxr@gmail.com")
       .then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
@@ -169,7 +169,7 @@ function App() {
     e.preventDefault();
     e.stopPropagation();
     const url =
-      "https://mail.google.com/mail/u/0/?view=cm&to=mistjs20@gmail.com";
+      "https://mail.google.com/mail/u/0/?view=cm&to=mistjsxr@gmail.com";
     window.open(url, "_blank", "noopener,noreferrer");
     setIsModalOpen(false);
   };
