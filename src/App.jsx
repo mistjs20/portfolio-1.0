@@ -326,7 +326,7 @@ function App() {
                   onClick={handleCopyClick}
                   title="Click to copy email address"
                 >
-                  <span className="modal-copy-address">mistjs20@gmail.com</span>
+                  <span className="modal-copy-address">mistjsxr@gmail.com</span>
                   <div className="modal-copy-badge">
                     {copied ? (
                       <>
